@@ -1,0 +1,35 @@
+> Act as an expert C++ developer specializing in high-performance desktop automation and algorithmic trading. I need you to write a lightweight, highly optimized C++ program that automates Forex trading on a low-end device (minimal CPU, RAM, and GPU usage).
+> Please provide the complete C++ architecture, the necessary libraries (e.g., `Windows.h` for macros and GDI for screen capture), and the main event loop code.
+> Here are the specific system requirements and logic constraints:
+> **1. Visual Graph Processing (1-Second Timeframe)**
+> * Capture a specific screen region (the trading graph) repeatedly at a 1-second interval.
+> * Compare the current frame to the frame from 1 second ago to determine if the graph line has moved "higher" or "lower" on the Y-axis.
+> * **Performance constraint:** Avoid heavy computer vision libraries (like a full OpenCV installation) if possible. Use highly optimized pixel-color checking, raw bitmap processing, or basic image differencing to ensure it runs smoothly on low-end hardware without spiking GPU/CPU usage.
+> 
+> 
+> **2. Trading State & Logic**
+> * Track the current state of orders (whether an order is currently active or not).
+> * **If the graph moves HIGHER:** Check for existing orders. If none exist, trigger the macro to place a Buy/Sell order.
+> * **If the graph moves LOWER:** Check for existing orders. If none exist, trigger the macro to place a Buy/Sell order.
+> * **If an order already exists:** Cancel the current order immediately, then start a new order based on the new direction of the graph.
+> 
+> 
+> **3. Mouse Macro Execution**
+> * Use OS-level mouse control (e.g., Win32 API `SendInput` or `mouse_event`) to physically move the cursor and click the 'Buy', 'Sell', and 'Cancel' buttons at pre-defined screen coordinates.
+> * Provide variables where I can easily input the X and Y coordinates for these buttons.
+> 
+> 
+> **4. Configurable Intervals & Delays**
+> * Include adjustable settings (in milliseconds) to control the delay between actions.
+> * Specifically, I need to be able to set the interval delay between pressing the operation (Buy/Sell) button and the Cancel button to prevent the trading platform from freezing or rejecting inputs due to spamming.
+> 
+> 
+
+---
+
+### A Quick Word of Advice from a Programmer's Perspective
+
+While Claude will absolutely be able to write this C++ code for you, I want to give you a quick reality check on this specific trading strategy:
+
+* **Screen-scraping is brittle:** Relying on screen capture (pixels) and mouse macros is incredibly risky for trading, especially on a 1-second timeframe. If an ad pops up, if the graph lags, or if the screen resolution shifts by even one pixel, your bot might click the wrong button or misread the trend, costing you money.
+* **Low-end PC latency:** Even in C++, taking a screenshot, analyzing the pixels, and moving a mouse takes time. On a low-end device, your execution might lag behind real-time market data.
